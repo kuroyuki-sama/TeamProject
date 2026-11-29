@@ -1,0 +1,79 @@
+#include <stdio.h>
+
+#include "modules/habit.h"
+#include "modules/study.h"
+
+
+int main(void)
+{
+    int choice;
+    int ch;
+
+    while (1)
+    {
+        printf("\n================================\n");
+        printf("       SMART REMINDER\n");
+        printf("================================\n");
+        printf("1. 기본 일정 관리\n");
+        printf("2. 습관 형성 관리\n");
+        printf("3. 우선순위 관리\n");
+        printf("4. 공부 관리\n");
+        printf("5. 소비 관리\n");
+        printf("6. 감정 일기\n");
+        printf("0. 프로그램 종료\n");
+        printf("================================\n");
+        printf("메뉴 선택: ");
+
+        // 숫자 입력 확인
+        if (scanf("%d", &choice) != 1)
+        {
+            while ((ch = getchar()) != '\n' && ch != EOF)
+            {
+            }
+
+            printf("숫자로 입력하세요.\n");
+            continue;
+        }
+
+        // 숫자 뒤에 남아 있는 입력 제거
+        while ((ch = getchar()) != '\n' && ch != EOF)
+        {
+        }
+
+        switch (choice)
+        {
+        case 1:
+            printf("기본 일정 관리 기능은 준비 중입니다.\n");
+            break;
+
+        case 2:
+            habit_menu();
+            break;
+
+        case 3:
+            printf("우선순위 관리 기능은 준비 중입니다.\n");
+            break;
+
+        case 4:
+            study_menu();
+            break;
+
+        case 5:
+            printf("소비 관리 기능은 준비 중입니다.\n");
+            break;
+
+        case 6:
+            printf("감정 일기 기능은 준비 중입니다.\n");
+            break;
+
+        case 0:
+            printf("프로그램을 종료합니다.\n");
+            return 0;
+
+        default:
+            printf("잘못된 메뉴입니다. 다시 선택하세요.\n");
+        }
+    }
+
+    return 0;
+}

@@ -13,6 +13,7 @@
 #define MAX_ITEM        100
 #define SUBJ_LEN        30
 #define TITLE_LEN       50
+#define LINE_LEN        256
 #define SECONDS_PER_DAY (24 * 60 * 60)
 
 #define TYPE_ALL   (-1)   // 전체 보기용
@@ -44,16 +45,61 @@ static int count = 0;  // 등록된 일정 개수
 
 // 도우미 함수
 
+// 수정 : 한 줄을 안전하게 읽음 (size 보다 길면 나머지는 버림, 끝의 \n 제거)
+static int read_line(char *buf, int size)
+{
+    int len, c;
+    if (fgets(buf, size, stdin) == NULL) {
+        buf[0] = '\0';
+        return 0;   // 입력 끝(EOF)
+    }
+    len = (int)strlen(buf);
+    if (len > 0 && buf[len - 1] == '\n') {
+        buf[len - 1] = '\0';
+    } else {
+        // 줄이 size 보다 길었으면 남은 글자를 버림
+        while ((c = getchar()) != '\n' && c != EOF);
+    }
+    return 1;
+}
+
 // 숫자 입력받기 (글자를 입력하면 다시 입력받음)
+// 수정 : scanf 대신 read_line 사용 (줄바꿈이 버퍼에 남아 다음 문자열 입력을 방해하지 않게)
 static int input_number(const char *message)
 {
+    char line[64];
     int n;
     printf("%s", message);
-    while (scanf("%d", &n) != 1) {
-        while (getchar() != '\n');
+    while (1) {
+        if (!read_line(line, sizeof(line))) {
+            return 0;   // 입력이 끝나면 0 (메뉴에서는 뒤로가기)
+        }
+        if (sscanf(line, "%d", &n) == 1) {
+            return n;
+        }
         printf("숫자로 입력하세요: ");
     }
-    return n;
+}
+
+// 수정 : 문자열 입력받기 (띄어쓰기 허용, 빈 입력 불가, 최대 size-1 글자)
+// 파일 구분자 '|' 는 공백으로 바꿔서 저장 형식이 깨지지 않게 함
+static void input_text(const char *message, char *buf, int size)
+{
+    char *p;
+    while (1) {
+        printf("%s", message);
+        if (!read_line(buf, size)) {
+            strcpy(buf, "-");   // 입력이 끝났을 때 무한 반복 방지
+            return;
+        }
+        for (p = buf; *p; p++) {
+            if (*p == '|') *p = ' ';
+        }
+        if (buf[0] != '\0') {
+            return;
+        }
+        printf("비워둘 수 없습니다.\n");
+    }
 }
 
 // 날짜 입력받기 (YYYYMMDD) <- 이런식으로
@@ -96,6 +142,8 @@ static int days_left(int date)
 }
 
 //  파일 입출력
+//  수정 : 저장 형식 -> id|type|subject|title|date|done  (한 줄에 일정 하나)
+//         공백이 들어간 과목/내용도 저장·불러오기가 되도록 '|' 로 구분
 
 // 배열의 내용을 파일에 저장
 static void save_items(void)
@@ -108,7 +156,8 @@ static void save_items(void)
     }
     DEBUG_LOG("save_items");
     for (i = 0; i < count; i++) {
-        fprintf(fp, "%d %d %s %s %d %d\n", items[i].id, items[i].type,
+        // 저장할 때의 %s 에는 길이 제한을 쓰지 않음 (%29s 는 최소 폭이라 앞에 공백이 채워짐)
+        fprintf(fp, "%d|%d|%s|%s|%d|%d\n", items[i].id, items[i].type,
                 items[i].subject, items[i].title, items[i].date, items[i].done);
     }
     fclose(fp);
@@ -117,16 +166,22 @@ static void save_items(void)
 // 파일에서 읽어서 배열에 저장
 static void load_items(void)
 {
+    char line[LINE_LEN];
     FILE *fp = fopen(STUDY_FILE, "r");
     DEBUG_LOG("load_items");
     if (fp == NULL) {
         return;   // 처음 실행하면 파일이 없으므로 그냥 끝냄
     }
-    while (count < MAX_ITEM &&
-           fscanf(fp, "%d %d %s %s %d %d", &items[count].id, &items[count].type,
-                  items[count].subject, items[count].title,
-                  &items[count].date, &items[count].done) == 6) {
-        count++;
+    // 수정 : 한 줄씩 읽고 sscanf 로 분리
+    // %29[^|], %49[^|] : '|' 전까지(공백 포함) 배열(30, 50칸)을 넘지 않게 제한해서 읽음
+    while (count < MAX_ITEM && fgets(line, sizeof(line), fp) != NULL) {
+        if (sscanf(line, "%d|%d|%29[^|]|%49[^|]|%d|%d",
+                   &items[count].id, &items[count].type,
+                   items[count].subject, items[count].title,
+                   &items[count].date, &items[count].done) == 6) {
+            count++;
+        }
+        // 형식이 맞지 않는 줄은 건너뜀
     }
     fclose(fp);
 }
@@ -192,14 +247,13 @@ static void add_item(int type)
     items[count].type = type;
     items[count].done = 0;
 
-    printf("과목(띄어쓰기 없이): ");
-    scanf("%s", items[count].subject);
-    printf("내용(띄어쓰기 없이): ");
-    scanf("%s", items[count].title);
+    // 수정 : 띄어쓰기 허용 + 배열 크기를 넘는 입력은 잘라서 받음
+    input_text("과목: ", items[count].subject, SUBJ_LEN);
+    input_text("내용: ", items[count].title, TITLE_LEN);
     items[count].date = input_date();
     count++;
 
-    save_items();
+    save_items();   // 등록 후 저장
     printf("등록되었습니다.\n");
 }
 
@@ -226,7 +280,7 @@ static void complete_item(void)
         return;
     }
     p->done = 1;
-    save_items();
+    save_items();   // 완료 후 저장
     printf("완료 처리되었습니다.\n");
 }
 
@@ -248,7 +302,7 @@ static void delete_item(void)
                 items[j] = items[j + 1];   // 뒤의 것을 앞으로 당김
             }
             count--;
-            save_items();
+            save_items();   // 삭제 후 저장
             printf("삭제되었습니다.\n");
             return;
         }

@@ -7,7 +7,7 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release|Win32">
       <Configuration>Release</Configuration>
-      <Platform>Win32</Platform>
+      <Platform>Release</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
@@ -29,26 +29,26 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -139,25 +139,25 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="date_utils.c" />
-    <ClCompile Include="emotion.c" />
-    <ClCompile Include="expense.c" />
-    <ClCompile Include="file_manager.c" />
-    <ClCompile Include="habit.c" />
+    <ClCompile Include="common\date_utils.c" />
+    <ClCompile Include="modules\emotion.c" />
+    <ClCompile Include="modules\expense.c" />
+    <ClCompile Include="common\file_manager.c" />
+    <ClCompile Include="modules\habit.c" />
     <ClCompile Include="main.c" />
-    <ClCompile Include="priority.c" />
-    <ClCompile Include="reminder.c" />
-    <ClCompile Include="study.c" />
+    <ClCompile Include="modules\priority.c" />
+    <ClCompile Include="modules\reminder.c" />
+    <ClCompile Include="modules\study.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="date_utils.h" />
-    <ClInclude Include="emotion.h" />
-    <ClInclude Include="expense.h" />
-    <ClInclude Include="file_manager.h" />
-    <ClInclude Include="habit.h" />
-    <ClInclude Include="priority.h" />
-    <ClInclude Include="reminder.h" />
-    <ClInclude Include="study.h" />
+    <ClInclude Include="common\date_utils.h" />
+    <ClInclude Include="modules\emotion.h" />
+    <ClInclude Include="modules\expense.h" />
+    <ClInclude Include="common\file_manager.h" />
+    <ClInclude Include="modules\habit.h" />
+    <ClInclude Include="modules\priority.h" />
+    <ClInclude Include="modules\reminder.h" />
+    <ClInclude Include="modules\study.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

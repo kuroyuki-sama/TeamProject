@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SmartReminder/SmartReminder.vcxproj" />
+  <Project Path="SmartReminder/SmartReminder.vcxproj" Id="0679a511-9916-4b61-bf1c-cacf4c4602b3" />
 </Solution>

@@ -1,7 +1,11 @@
 #include <stdio.h>
+#pragma warning(disable:4996)
 
 #include "modules/habit.h"
 #include "modules/study.h"
+#include "modules/emotion.h" 
+#include "modules/expense.h"
+#include "modules/reminder.h"
 
 
 int main(void)
@@ -35,7 +39,7 @@ int main(void)
             continue;
         }
 
-        // 숫자 뒤에 남아 있는 입력 제거
+        // 숫자 뒤에 남아 있는 입력 제거 (fgets 버퍼 씹힘 방지)
         while ((ch = getchar()) != '\n' && ch != EOF)
         {
         }
@@ -43,7 +47,7 @@ int main(void)
         switch (choice)
         {
         case 1:
-            printf("기본 일정 관리 기능은 준비 중입니다.\n");
+            reminder_menu();
             break;
 
         case 2:
@@ -59,11 +63,11 @@ int main(void)
             break;
 
         case 5:
-            printf("소비 관리 기능은 준비 중입니다.\n");
+            expense_menu();
             break;
 
         case 6:
-            printf("감정 일기 기능은 준비 중입니다.\n");
+            emotion_menu();  // [수정] 안내 메시지 대신 감정 일기 진입 함수 호출
             break;
 
         case 0:

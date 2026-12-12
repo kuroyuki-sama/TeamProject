@@ -2,6 +2,7 @@
 #ifndef EMOTION_H
 #define EMOTION_H
 
-void emotionMenu(void);   // F6 감정 기록 메뉴 (메인 메뉴에서 이 함수만 호출)
+// 다른 모듈(habit_menu, study_menu)과 이름 규칙을 통일 (snake_case)
+void emotion_menu(void);   // F6 감정 기록 메뉴
 
 #endif

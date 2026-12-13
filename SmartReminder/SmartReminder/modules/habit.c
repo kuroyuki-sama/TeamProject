@@ -9,7 +9,7 @@
 #include "habit.h"
 
 //  매크로
-#define HABIT_FILE      "data/habit.dat"
+#define HABIT_FILE      "data/habit.txt"
 #define MAX_HABIT       100
 #define NAME_LEN        30
 #define LINE_LEN        256

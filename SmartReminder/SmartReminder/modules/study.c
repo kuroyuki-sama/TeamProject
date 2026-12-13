@@ -9,7 +9,7 @@
 #include "study.h"
 
 // 매크로
-#define STUDY_FILE      "data/study.dat"
+#define STUDY_FILE      "data/study.txt"
 #define MAX_ITEM        100
 #define SUBJ_LEN        30
 #define TITLE_LEN       50

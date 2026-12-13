@@ -1,4 +1,11 @@
-﻿  main.c
+﻿  date_utils.c
+  emotion.c
+  expense.c
+  file_manager.c
+  habit.c
+  main.c
+  priority.c
   reminder.c
+  study.c
   코드를 생성하고 있습니다...
-  SmartReminder.vcxproj -> C:\Users\hanse\Source\Repos\TeamProject\SmartReminder\x64\Debug\SmartReminder.exe
+  SmartReminder.vcxproj -> C:\Users\hanse\source\repos\TeamProject\SmartReminder\x64\Debug\SmartReminder.exe
